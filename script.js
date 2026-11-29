@@ -43,6 +43,16 @@
         frame.insertBefore(canvas, frame.firstChild);
         var poster = frame.querySelector("img");
         if (poster) poster.style.display = "none";
+
+        // click / tap fires a trigger input of the state machine
+        if (w.rive.onClick) {
+          var inputs = r.stateMachineInputs(w.rive.stateMachine) || [];
+          var trig = inputs.filter(function (i) { return i.name === w.rive.onClick; })[0];
+          if (trig && trig.fire) {
+            canvas.style.cursor = "pointer";
+            canvas.addEventListener("click", function () { trig.fire(); });
+          }
+        }
       },
       onLoadError: function () { /* poster stays as fallback */ }
     });
@@ -68,7 +78,7 @@
     item.dataset.type = w.type;
 
     var head = el("div", "item-head");
-    head.appendChild(el("span", "", w.title + ", " + w.year));
+    head.appendChild(el("span", "", w.title));
     head.appendChild(el("span", "tag", w.type === "rive" ? "Rive" : "Spine"));
 
     var body = el("div", "item-body");

@@ -13,13 +13,13 @@
       src: "assets/rive/cat-buttons.riv",
       artboard: "Main",              // optional
       stateMachine: "State Machine 1",
+      onClick: "Trigger 1",          // optional: name of a trigger to fire on click / tap
       hint: "Hover and click"        // small caption under the animation
     }
 */
 window.WORKS = [
   {
     title: "Wild Monster & Zombie",
-    year: 2026,
     type: "spine",
     desc: "Slot game symbols with bone rigging and layered effects: idle, win and attack loops.",
     poster: "assets/works/wild-zombie.png",
@@ -29,7 +29,6 @@ window.WORKS = [
   },
   {
     title: "Scatter Symbol",
-    year: 2026,
     type: "spine",
     desc: "Spine rig with mesh-deformed leaves and a reactive face for the slot scatter feature.",
     poster: "assets/works/scatter.png",
@@ -39,7 +38,6 @@ window.WORKS = [
   },
   {
     title: "Cat Buttons",
-    year: 2025,
     type: "rive",
     desc: "Interactive UI buttons: the cat reacts to hover and press through a Rive state machine.",
     poster: "assets/works/cat-buttons.png",
@@ -50,7 +48,6 @@ window.WORKS = [
   },
   {
     title: "Bonus Intro",
-    year: 2026,
     type: "spine",
     desc: "Bonus feature title with orbiting rings, light rays and sparkles.",
     poster: "assets/works/bonus.png",
@@ -60,7 +57,6 @@ window.WORKS = [
   },
   {
     title: "Character with Expressions",
-    year: 2025,
     type: "rive",
     desc: "Bone-rigged character driven by parameters: eyes, mouth and arms react to inputs.",
     poster: "assets/works/boy.png",
@@ -71,7 +67,6 @@ window.WORKS = [
   },
   {
     title: "Raccoon Mascot",
-    year: 2025,
     type: "spine",
     desc: "Mascot for a mobile game: idle, coin reward and flip states.",
     poster: "assets/works/raccoon.png",
@@ -81,12 +76,18 @@ window.WORKS = [
   },
   {
     title: "Red Monster",
-    year: 2025,
     type: "rive",
     desc: "Friendly monster character built for app onboarding.",
     poster: "assets/works/red-monster.png",
     ratio: "1 / 1",
     bg: "#262626",
-    fit: "contain"
+    fit: "contain",
+    rive: {
+      src: "assets/rive/dragonforshare.riv",
+      artboard: "Artboard",
+      stateMachine: "State Machine 1",
+      onClick: "Trigger 1",          // trigger fired when the visitor clicks / taps
+      hint: "Click the monster"
+    }
   }
 ];
