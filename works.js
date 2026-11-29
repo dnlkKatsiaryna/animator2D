@@ -79,8 +79,8 @@ window.WORKS = [
     type: "rive",
     desc: "Friendly monster character built for app onboarding.",
     poster: "assets/works/red-monster.png",
-    ratio: "1 / 1",
-    bg: "#262626",
+    ratio: "570 / 550",      // exact artboard size, so there are no bars around the animation
+    bg: "#000",
     fit: "contain",
     rive: {
       src: "assets/rive/dragonforshare.riv",
