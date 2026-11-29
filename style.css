@@ -1,10 +1,12 @@
 :root {
-  --ink: #111;
-  --muted: #8a8a8a;
+  --ink: #000;
+  --muted: #a9a39a;
   --line: #bdbdbd;
   --bg: #fff;
-  --serif: "Newsreader", "Times New Roman", Times, serif;
+  --font: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --track: -0.01em;
 }
+
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -13,8 +15,10 @@ html, body { height: 100%; }
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--serif);
-  font-size: 17px;
+  font-family: var(--font);
+  letter-spacing: var(--track, -0.02em);
+  font-weight: 500;
+  font-size: 18px;
   line-height: 1.35;
   -webkit-font-smoothing: antialiased;
 }
@@ -79,7 +83,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .bio { max-width: 34em; margin-bottom: 34px; }
 
 .block { margin-bottom: 30px; }
-.block h3 { font-weight: 400; color: var(--muted); margin-bottom: 8px; }
+.block h3 { font-weight: 500; color: var(--muted); margin-bottom: 8px; }
 .block.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .block.contact { padding-top: 22px; border-top: 1px solid var(--line); }
 .block.contact p { display: flex; flex-wrap: wrap; gap: 8px 28px; }
@@ -135,3 +139,4 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .work .bar { position: sticky; }
   .item { grid-template-columns: 1fr; gap: 10px; padding-bottom: 64px; }
 }
+
