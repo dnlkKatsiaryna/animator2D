@@ -1,0 +1,98 @@
+(function () {
+  var root = document.getElementById("works");
+  var items = [];
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function buildFrame(w) {
+    var frame = el("div", "frame" + (w.fit === "cover" ? " cover" : ""));
+    frame.style.aspectRatio = w.ratio || "1 / 1";
+    frame.style.background = w.bg || "#000";
+
+    var img = el("img");
+    img.src = w.poster;
+    img.alt = w.title;
+    img.loading = "lazy";
+    frame.appendChild(img);
+
+    if (w.rive && w.rive.src) {
+      frame.dataset.rive = "1";
+      if (w.rive.hint) frame.appendChild(el("span", "badge", w.rive.hint));
+    }
+    return frame;
+  }
+
+  // ----- Rive: load only when visible, pause when off-screen -----
+  function mountRive(frame, w) {
+    if (!window.rive) return; // runtime not loaded, keep poster
+    var canvas = document.createElement("canvas");
+    var r = new rive.Rive({
+      src: w.rive.src,
+      canvas: canvas,
+      artboard: w.rive.artboard,
+      stateMachines: w.rive.stateMachine,
+      autoplay: true,
+      layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
+      onLoad: function () {
+        r.resizeDrawingSurfaceToCanvas();
+        frame.insertBefore(canvas, frame.firstChild);
+        var poster = frame.querySelector("img");
+        if (poster) poster.style.display = "none";
+      },
+      onLoadError: function () { /* poster stays as fallback */ }
+    });
+    window.addEventListener("resize", function () { r.resizeDrawingSurfaceToCanvas(); });
+
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.isIntersecting ? r.play() : r.pause(); });
+    }, { threshold: 0.1 }).observe(frame);
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var idx = e.target.dataset.idx;
+      mountRive(e.target, window.WORKS[idx]);
+    });
+  }, { rootMargin: "300px" });
+
+  // ----- render -----
+  window.WORKS.forEach(function (w, i) {
+    var item = el("article", "item");
+    item.dataset.type = w.type;
+
+    var head = el("div", "item-head");
+    head.appendChild(el("span", "", w.title + ", " + w.year));
+    head.appendChild(el("span", "tag", w.type === "rive" ? "Rive" : "Spine"));
+
+    var body = el("div", "item-body");
+    var frame = buildFrame(w);
+    frame.dataset.idx = i;
+    body.appendChild(frame);
+    body.appendChild(el("p", "desc", w.desc));
+
+    item.appendChild(head);
+    item.appendChild(body);
+    root.appendChild(item);
+    items.push(item);
+
+    if (frame.dataset.rive) io.observe(frame);
+  });
+
+  // ----- filter -----
+  var buttons = document.querySelectorAll(".filters button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.dataset.filter;
+      buttons.forEach(function (x) { x.classList.toggle("active", x === b); });
+      items.forEach(function (it) { it.hidden = !(f === "all" || it.dataset.type === f); });
+      document.querySelector(".work").scrollTo({ top: 0 });
+    });
+  });
+})();

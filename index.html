@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kate Danilenka — 2D Animator</title>
+  <meta name="description" content="2D Animator and Motion Designer. Rive, Spine, After Effects. Game and app animation.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- LEFT: about -->
+    <aside class="info">
+      <header class="bar">
+        <span>Kate Danilenka</span>
+        <span>Info</span>
+      </header>
+
+      <div class="info-body">
+        <div class="photo">
+          <img src="assets/photo.jpg" alt="Kate Danilenka" onerror="this.remove()">
+          <span class="photo-ph">photo.jpg</span>
+        </div>
+
+        <p class="bio">
+          Kate Danilenka is a 2D animator based in Warsaw, focused on game and
+          app animation. Around three years in production: live game animation,
+          kids' apps and UI micro-interactions. Background in QA engineering,
+          so everything I deliver is clean, tested and easy for developers to use.
+        </p>
+
+        <div class="block">
+          <h3>(tools)</h3>
+          <p>Rive, Spine 2D, After Effects, Lottie, Figma, Illustrator.</p>
+        </div>
+
+        <div class="block two">
+          <div>
+            <h3>(services)</h3>
+            <p>Character animation, UI motion, bone rigging, state machines.</p>
+          </div>
+          <div>
+            <h3>(worked with)</h3>
+            <p>Evolution, Habby App.</p>
+          </div>
+        </div>
+
+        <div class="block contact">
+          <h3>(contact)</h3>
+          <p>
+            <a href="mailto:EMAIL@example.com">EMAIL@example.com</a>
+            <a href="https://www.linkedin.com/in/YOUR-LINK" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.behance.net/YOUR-LINK" target="_blank" rel="noopener">Behance</a>
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT: work -->
+    <main class="work">
+      <header class="bar">
+        <span>Work</span>
+        <nav class="filters" aria-label="Filter works">
+          <button class="active" data-filter="all">All</button>
+          <button data-filter="rive">Rive</button>
+          <button data-filter="spine">Spine</button>
+        </nav>
+      </header>
+
+      <div id="works" class="works"></div>
+    </main>
+
+  </div>
+
+  <script src="https://unpkg.com/@rive-app/canvas@2.21.6"></script>
+  <script src="works.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
