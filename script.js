@@ -14,12 +14,17 @@
     var frame = el("div", "frame");
     frame.style.background = w.bg || "#000";
 
-    var img = el("img");
-    img.src = w.poster;
-    img.alt = w.title;
-    img.loading = "lazy";
-    if (w.zoom) img.style.transform = "scale(" + w.zoom + ")";
-    frame.appendChild(img);
+    if (w.poster) {
+      var img = el("img");
+      img.src = w.poster;
+      img.alt = w.title;
+      img.loading = "lazy";
+      frame.appendChild(img);
+    }
+    if (w.zoom) {
+      frame.style.setProperty("--zoom", w.zoom);
+      frame.style.setProperty("--zoom-origin", w.zoomOrigin || "50% 50%");
+    }
 
     if (w.rive && w.rive.src) {
       frame.dataset.rive = "1";
@@ -38,7 +43,7 @@
       artboard: w.rive.artboard,
       stateMachines: w.rive.stateMachine,
       autoplay: true,
-      layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
+      layout: new rive.Layout({ fit: w.rive.fit === "cover" ? rive.Fit.Cover : rive.Fit.Contain, alignment: rive.Alignment.Center }),
       onLoad: function () {
         r.resizeDrawingSurfaceToCanvas();
         frame.insertBefore(canvas, frame.firstChild);
