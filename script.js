@@ -1,6 +1,7 @@
 (function () {
   var root = document.getElementById("works");
   var items = [];
+  var list = [];   // flat list of works, same order as the tiles
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -10,14 +11,14 @@
   }
 
   function buildFrame(w) {
-    var frame = el("div", "frame" + (w.fit === "cover" ? " cover" : ""));
-    frame.style.aspectRatio = w.ratio || "1 / 1";
+    var frame = el("div", "frame");
     frame.style.background = w.bg || "#000";
 
     var img = el("img");
     img.src = w.poster;
     img.alt = w.title;
     img.loading = "lazy";
+    if (w.zoom) img.style.transform = "scale(" + w.zoom + ")";
     frame.appendChild(img);
 
     if (w.rive && w.rive.src) {
@@ -67,32 +68,32 @@
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
-      var idx = e.target.dataset.idx;
-      mountRive(e.target, window.WORKS[idx]);
+      mountRive(e.target, list[e.target.dataset.idx]);
     });
   }, { rootMargin: "300px" });
 
   // ----- render -----
-  window.WORKS.forEach(function (w, i) {
-    var item = el("article", "item");
-    item.dataset.type = w.type;
+  window.WORK_ROWS.forEach(function (row) {
+    row.forEach(function (w, col) {
+      var i = list.push(w) - 1;
 
-    var head = el("div", "item-head");
-    head.appendChild(el("span", "", w.title));
-    head.appendChild(el("span", "tag", w.type === "rive" ? "Rive" : "Spine"));
+      var item = el("figure", "item");
+      item.dataset.type = w.type;
+      if (col === 0) item.classList.add("row-start");
 
-    var body = el("div", "item-body");
-    var frame = buildFrame(w);
-    frame.dataset.idx = i;
-    body.appendChild(frame);
-    body.appendChild(el("p", "desc", w.desc));
+      var frame = buildFrame(w);
+      frame.dataset.idx = i;
+      item.appendChild(frame);
 
-    item.appendChild(head);
-    item.appendChild(body);
-    root.appendChild(item);
-    items.push(item);
+      var cap = el("figcaption", "cap");
+      cap.appendChild(el("span", "", w.title));
+      cap.appendChild(el("span", "tag", w.type === "rive" ? "Rive" : "Spine"));
+      item.appendChild(cap);
 
-    if (frame.dataset.rive) io.observe(frame);
+      root.appendChild(item);
+      items.push(item);
+      if (frame.dataset.rive) io.observe(frame);
+    });
   });
 
   // ----- filter -----
