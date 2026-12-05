@@ -101,7 +101,7 @@
 
       var cap = el("figcaption", "cap");
       cap.appendChild(el("span", "", w.title));
-      cap.appendChild(el("span", "tag", w.type === "rive" ? "Rive" : "Spine"));
+      cap.appendChild(el("span", "tag", w.type === "rive" ? "Rive" + (w.action ? " (" + w.action + ")" : "") : "Spine"));
       item.appendChild(cap);
 
       rowEl.appendChild(item);

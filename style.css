@@ -128,7 +128,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .frame canvas { display: block; }
 .frame img, .frame canvas { transform: scale(var(--zoom, 1)); transform-origin: var(--zoom-origin, 50% 50%); }
 
-.cap { display: flex; gap: 10px; margin-top: 10px; }
+.cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 10px; }
 .cap .tag { color: var(--muted); }
 
 .badge {
