@@ -26,7 +26,7 @@ window.WORK_ROWS = [
   // row 1
   [
     { title: "Wild", type: "spine", poster: "assets/works/monster1.gif", bg: "#000" },
-    { title: "Scatter", type: "rive", bg: "#000", rive: { src: "assets/rive/scatter.riv", stateMachine: "State Machine 1" } },
+    { title: "Scatter", type: "rive", bg: "#000", rive: { src: "assets/rive/scatter.riv", stateMachine: "Main" } },
   ],
   // row 2
   [
