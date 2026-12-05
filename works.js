@@ -2,7 +2,7 @@
   All portfolio content lives here.
 
   WORK_ROWS is a list of rows. Each row is a list of works that sit side by side
-  (2 or 3 per row). Every animation tile has the same size.
+  (2 or 3 per row). Tiles fill the available row width.
   To add a work: add it to a row, or start a new row with [ { ... } ].
 
   title:   caption under the tile
@@ -26,7 +26,7 @@ window.WORK_ROWS = [
   // row 1
   [
     { title: "Wild", type: "spine", poster: "assets/works/monster1.gif", bg: "#000" },
-    { title: "Scatter", type: "type", bg: "#000", rive: { src: "assets/rive/scatter.riv", artboard: "Artboard 1", stateMachine: "State Machine 1" } },
+    { title: "Scatter", type: "rive", bg: "#000", rive: { src: "assets/rive/scatter.riv", artboard: "Artboard 1", stateMachine: "State Machine 1" } },
   ],
   // row 2
   [

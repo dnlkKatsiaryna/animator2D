@@ -30,7 +30,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- layout: two independent columns ---------- */
 .layout {
   display: grid;
-  grid-template-columns: minmax(300px, 27%) 1fr;
+  grid-template-columns: minmax(300px, 30%) minmax(0, 1fr);
   height: 100vh;
   padding: 0 24px;
   gap: 0;
@@ -98,17 +98,22 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .works {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 44px 28px;
-  max-width: 980px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
+  width: 100%;
   padding: 28px 0 120px;
 }
 
-.item { margin: 0; }
-.item[hidden] { display: none; }
-.item.row-start { grid-column-start: 1; }
+.work-row {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  gap: 44px 24px;
+  align-items: start;
+}
+.work-row[hidden], .item[hidden] { display: none; }
+.item { margin: 0; min-width: 0; }
 
-/* every animation tile has the same size */
+/* square tiles, sized according to the number of works in each row */
 .frame {
   position: relative;
   width: 100%;
@@ -141,7 +146,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .work { padding-left: 0; }
   .bar { position: static; padding-top: 16px; }
   .work .bar { position: sticky; }
-  .works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
-  .item.row-start { grid-column-start: auto; }
+  .works { gap: 32px; }
+  .work-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
 }
 
+
+@media (max-width: 420px) {
+  .work-row { grid-template-columns: minmax(0, 1fr); }
+}

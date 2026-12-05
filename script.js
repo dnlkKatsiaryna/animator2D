@@ -1,6 +1,7 @@
 (function () {
   var root = document.getElementById("works");
   var items = [];
+  var rows = [];
   var list = [];   // flat list of works, same order as the tiles
 
   function el(tag, cls, text) {
@@ -45,8 +46,13 @@
       autoplay: true,
       layout: new rive.Layout({ fit: w.rive.fit === "cover" ? rive.Fit.Cover : rive.Fit.Contain, alignment: rive.Alignment.Center }),
       onLoad: function () {
-        r.resizeDrawingSurfaceToCanvas();
         frame.insertBefore(canvas, frame.firstChild);
+        r.resizeDrawingSurfaceToCanvas();
+        if (window.ResizeObserver) {
+          new ResizeObserver(function () {
+            if (frame.clientWidth && frame.clientHeight) r.resizeDrawingSurfaceToCanvas();
+          }).observe(frame);
+        }
         var poster = frame.querySelector("img");
         if (poster) poster.style.display = "none";
 
@@ -79,12 +85,15 @@
 
   // ----- render -----
   window.WORK_ROWS.forEach(function (row) {
-    row.forEach(function (w, col) {
+    var rowEl = el("div", "work-row");
+    rowEl.style.setProperty("--columns", Math.max(2, row.length));
+    root.appendChild(rowEl);
+    rows.push(rowEl);
+    row.forEach(function (w) {
       var i = list.push(w) - 1;
 
       var item = el("figure", "item");
       item.dataset.type = w.type;
-      if (col === 0) item.classList.add("row-start");
 
       var frame = buildFrame(w);
       frame.dataset.idx = i;
@@ -95,7 +104,7 @@
       cap.appendChild(el("span", "tag", w.type === "rive" ? "Rive" : "Spine"));
       item.appendChild(cap);
 
-      root.appendChild(item);
+      rowEl.appendChild(item);
       items.push(item);
       if (frame.dataset.rive) io.observe(frame);
     });
@@ -108,6 +117,11 @@
       var f = b.dataset.filter;
       buttons.forEach(function (x) { x.classList.toggle("active", x === b); });
       items.forEach(function (it) { it.hidden = !(f === "all" || it.dataset.type === f); });
+      rows.forEach(function (rowEl) {
+        var visible = rowEl.querySelectorAll(".item:not([hidden])").length;
+        rowEl.hidden = visible === 0;
+        rowEl.style.setProperty("--columns", Math.max(2, visible));
+      });
       document.querySelector(".work").scrollTo({ top: 0 });
     });
   });
