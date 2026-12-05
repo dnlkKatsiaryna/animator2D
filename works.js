@@ -25,19 +25,20 @@
 window.WORK_ROWS = [
   // row 1
   [
-    { title: "Wild", type: "spine", poster: "assets/works/wild.png", bg: "#000" },
-    { title: "Scatter", type: "spine", poster: "assets/works/scatter.png", bg: "#000", zoom: 1.06 }
+    { title: "Wild", type: "spine", poster: "assets/works/monster1.gif", bg: "#000" },
+    { title: "Scatter", type: "spine", poster: "assets/works/scatter.riv", bg: "#000", zoom: 1.06 }
   ],
   // row 2
   [
-    { title: "Zombie", type: "spine", poster: "assets/works/zombie.png", bg: "#000" },
-    { title: "Bonus", type: "spine", poster: "assets/works/bonus.png", bg: "#000", zoom: 1.08 }
+    { title: "Zombie", type: "spine", poster: "assets/works/zombie.gif", bg: "#000" },
+    { title: "Bonus", type: "spine", poster: "assets/works/bonus.gif", bg: "#000", zoom: 1.08 },
+    { title: "Chest", type: "spine", poster: "assets/works/chest1.gif", bg: "#000", zoom: 1.08 },
   ],
   // row 3: three raccoons
   [
-    { title: "Raccoon 1", type: "spine", poster: "assets/works/raccoon-1.png", bg: "#ece2c6" },
-    { title: "Raccoon 2", type: "spine", poster: "assets/works/raccoon-2.png", bg: "#ece2c6" },
-    { title: "Raccoon 3", type: "spine", poster: "assets/works/raccoon-3.png", bg: "#ece2c6" }
+    { title: "Raccoon 1", type: "spine", poster: "assets/works/enot idle.gif", bg: "#ece2c6" },
+    { title: "Raccoon 2", type: "spine", poster: "assets/works/enot coin.gif", bg: "#ece2c6" },
+    { title: "Raccoon 3", type: "spine", poster: "assets/works/enot 2.gif", bg: "#ece2c6" }
   ],
   // row 4: Rive
   [
