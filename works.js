@@ -71,8 +71,8 @@ window.WORK_ROWS = [
       rive: { src: "assets/rive/dragonforshare.riv", stateMachine: "State Machine 1", onClick: "Trigger 1" }
     },
     {
-      title: "Yuki’s Bedtime", type: "rive", action: "choose a mask", bg: "#efece6",
-      rive: { src: "assets/rive/bedroom_1.riv", stateMachine: "State Machine 1", fit: "cover" }
+      title: "Yuki’s Bedtime", type: "rive", action: "choose a mask and press Sleep", bg: "#efece6",
+      rive: { src: "assets/rive/bedroom-sleep.riv", stateMachine: "State Machine 1", fit: "cover" }
     }
   ],
   // row 7: Rive
