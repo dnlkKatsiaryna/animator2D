@@ -11,16 +11,34 @@
     return n;
   }
 
-  function buildFrame(w) {
+  function buildFrame(w, i) {
     var frame = el("div", "frame");
     frame.style.background = w.bg || "#000";
 
     if (w.poster) {
       var img = el("img");
-      img.src = w.poster;
       img.alt = w.title;
-      img.loading = "lazy";
+      img.decoding = "async";
+      img.loading = i < 2 ? "eager" : "lazy";
+      img.fetchPriority = i < 2 ? "high" : "auto";
+      img.src = w.poster;
       frame.appendChild(img);
+    }
+    if (w.video) {
+      var video = el("video");
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "none";
+      video.dataset.src = w.video;
+      video.setAttribute("aria-label", w.title);
+      if (w.poster) video.poster = w.poster;
+      frame.appendChild(video);
+      video.addEventListener("playing", function () {
+        var img = frame.querySelector("img");
+        if (img) img.style.display = "none";
+      });
     }
     if (w.zoom) {
       frame.style.setProperty("--zoom", w.zoom);
@@ -34,7 +52,41 @@
     return frame;
   }
 
-  // ----- Rive: load only when visible, pause when off-screen -----
+  // Shared visibility tracking for video and Rive.
+  var activeMedia = new Map();
+  var visibleFrames = new Set();
+  function syncMedia(frame) {
+    var media = activeMedia.get(frame);
+    if (!media) return;
+    var shouldPlay = !document.hidden && visibleFrames.has(frame) && !frame.closest("[hidden]");
+    if (shouldPlay === media.playing) return;
+    media.playing = shouldPlay;
+    if (shouldPlay) media.play(); else media.pause();
+  }
+  var visibility = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) visibleFrames.add(e.target);
+      else visibleFrames.delete(e.target);
+      syncMedia(e.target);
+    });
+  });
+  document.addEventListener("visibilitychange", function () {
+    activeMedia.forEach(function (_, frame) { syncMedia(frame); });
+  });
+  function mountVideo(frame) {
+    var video = frame.querySelector("video");
+    if (!video) return;
+    video.src = video.dataset.src;
+    video.preload = "auto";
+    activeMedia.set(frame, {
+      playing: false,
+      play: function () { video.play().catch(function () {}); },
+      pause: function () { video.pause(); }
+    });
+    syncMedia(frame);
+  }
+
+  // ----- Rive: load near the viewport, pause when off-screen -----
   function mountRive(frame, w) {
     if (!window.rive) return; // runtime not loaded, keep poster
     var canvas = document.createElement("canvas");
@@ -53,6 +105,12 @@
             if (frame.clientWidth && frame.clientHeight) r.resizeDrawingSurfaceToCanvas();
           }).observe(frame);
         }
+        activeMedia.set(frame, {
+          playing: true,
+          play: function () { r.play(); },
+          pause: function () { r.pause(); }
+        });
+        syncMedia(frame);
         var poster = frame.querySelector("img");
         if (poster) poster.style.display = "none";
 
@@ -70,16 +128,15 @@
     });
     window.addEventListener("resize", function () { r.resizeDrawingSurfaceToCanvas(); });
 
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { e.isIntersecting ? r.play() : r.pause(); });
-    }, { threshold: 0.1 }).observe(frame);
+
   }
 
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
-      mountRive(e.target, list[e.target.dataset.idx]);
+      if (e.target.dataset.rive) mountRive(e.target, list[e.target.dataset.idx]);
+      else mountVideo(e.target);
     });
   }, { rootMargin: "300px" });
 
@@ -95,7 +152,7 @@
       var item = el("figure", "item");
       item.dataset.type = w.type;
 
-      var frame = buildFrame(w);
+      var frame = buildFrame(w, i);
       frame.dataset.idx = i;
       item.appendChild(frame);
 
@@ -106,7 +163,10 @@
 
       rowEl.appendChild(item);
       items.push(item);
-      if (frame.dataset.rive) io.observe(frame);
+      if (frame.dataset.rive || w.video) {
+        visibility.observe(frame);
+        io.observe(frame);
+      }
     });
   });
 
@@ -122,6 +182,7 @@
         rowEl.hidden = visible === 0;
         rowEl.style.setProperty("--columns", Math.max(2, visible));
       });
+      activeMedia.forEach(function (_, frame) { syncMedia(frame); });
       document.querySelector(".work").scrollTo({ top: 0 });
     });
   });
