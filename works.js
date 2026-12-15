@@ -8,6 +8,7 @@
   title:   caption under the tile
   type:    "rive" | "spine"  (used by the filter)
   poster:  image or .gif shown on the tile (for Rive: fallback if the .riv fails to load; optional)
+  video:   MP4 file, played automatically in a loop when visible
   action:  optional interaction instruction shown beside Rive
   bg:      tile background colour (match the animation's background)
   zoom:    optional, 1.05 = crop 5% off the edges (hides borders)
@@ -26,20 +27,20 @@
 window.WORK_ROWS = [
   // row 1
   [
-    { title: "Wild", type: "spine", poster: "assets/works/monster1.gif", bg: "#000" },
+    { title: "Wild", type: "spine", video: "assets/works/monster1.mp4", bg: "#000" },
     { title: "Scatter", type: "spine", poster: "assets/works/scatter.gif", bg: "#000" },
   ],
   // row 2
   [
-    { title: "Zombie", type: "spine", poster: "assets/works/zombie.gif", bg: "#000" },
-    { title: "Bonus", type: "spine", poster: "assets/works/bonus.gif", bg: "#000", zoom: 1.08 },
-    { title: "Chest", type: "spine", poster: "assets/works/chest1.gif", bg: "#000", zoom: 1.08 },
+    { title: "Zombie", type: "spine", video: "assets/works/zombie.mp4", bg: "#000" },
+    { title: "Bonus", type: "spine", video: "assets/works/bonus.mp4", bg: "#000", zoom: 1.08 },
+    { title: "Chest", type: "spine", video: "assets/works/chest1.mp4", bg: "#000", zoom: 1.08 },
   ],
   // row 3: three raccoons
   [
-    { title: "Raccoon 1", type: "spine", poster: "assets/works/enot idle.gif", bg: "#ece2c6" },
-    { title: "Raccoon 2", type: "spine", poster: "assets/works/enot coin.gif", bg: "#ece2c6" },
-    { title: "Raccoon 3", type: "spine", poster: "assets/works/enot 2.gif", bg: "#ece2c6" }
+    { title: "Raccoon 1", type: "spine", video: "assets/works/enot idle.mp4", bg: "#ece2c6" },
+    { title: "Raccoon 2", type: "spine", video: "assets/works/enot coin.mp4", bg: "#ece2c6" },
+    { title: "Raccoon 3", type: "spine", video: "assets/works/enot 2.mp4", bg: "#ece2c6" }
   ],
   // row 4: Rive
   [

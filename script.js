@@ -30,6 +30,8 @@
       video.defaultMuted = true;
       video.loop = true;
       video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.setAttribute("muted", "");
       video.preload = "none";
       video.dataset.src = w.video;
       video.setAttribute("aria-label", w.title);
@@ -80,7 +82,10 @@
     video.preload = "auto";
     activeMedia.set(frame, {
       playing: false,
-      play: function () { video.play().catch(function () {}); },
+      play: function () { video.play().catch(function () {
+        var media = activeMedia.get(frame);
+        if (media) media.playing = false;
+      }); },
       pause: function () { video.pause(); }
     });
     syncMedia(frame);
